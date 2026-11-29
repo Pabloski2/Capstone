@@ -24,6 +24,13 @@ const iconos = {
       <path d="M2 10h20M6 15h4" />
     </svg>
   ),
+  metas: (
+    <svg {...SVG}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.5" />
+    </svg>
+  ),
   inversion: (
     <svg {...SVG}>
       <path d="M3 17l6-6 4 4 8-8" />
@@ -57,7 +64,7 @@ export default function BarraNavegacion({ paginaActiva }) {
       {/* PC: barra superior. Celular: solo la marca, la navegación pasa abajo. */}
       <header className="barra-navegacion">
         <div className="auth-marca">
-          <span className="auth-marca-punto" />
+          <img className="auth-marca-logo" src="/logo.png" alt="" width="34" height="34" />
           Financial Beacon
         </div>
         <nav className="nav-escritorio" aria-label="Principal">
@@ -66,6 +73,9 @@ export default function BarraNavegacion({ paginaActiva }) {
           </Link>
           <Link className={claseEnlace("deudas")} to="/deudas" aria-current={actual("deudas")}>
             Deudas
+          </Link>
+          <Link className={claseEnlace("metas")} to="/metas" aria-current={actual("metas")}>
+            Metas
           </Link>
           <Link className={claseEnlace("inversion")} to="/inversion" aria-current={actual("inversion")}>
             Inversión
@@ -95,6 +105,10 @@ export default function BarraNavegacion({ paginaActiva }) {
         <Link className={claseTab("deudas")} to="/deudas" aria-current={actual("deudas")}>
           {iconos.deudas}
           <span>Deudas</span>
+        </Link>
+        <Link className={claseTab("metas")} to="/metas" aria-current={actual("metas")}>
+          {iconos.metas}
+          <span>Metas</span>
         </Link>
         <Link className={claseTab("inversion")} to="/inversion" aria-current={actual("inversion")}>
           {iconos.inversion}

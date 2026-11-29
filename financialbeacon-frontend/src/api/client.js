@@ -94,6 +94,13 @@ export const api = {
 
   listarDeudas: () => peticion("/deudas"),
 
+  // Metas de ahorro: lo que se destina a una meta se descuenta de lo que queda libre del mes.
+  obtenerMetas: (mes, anio) => peticion(`/metas?mes=${mes}&anio=${anio}`),
+  crearMeta: (datos) => peticion("/metas", { metodo: "POST", cuerpo: datos }),
+  eliminarMeta: (id) => peticion(`/metas/${id}`, { metodo: "DELETE" }),
+  aportarMeta: (id, monto, fecha) => peticion(`/metas/${id}/aportes`, { metodo: "POST", cuerpo: { monto, fecha } }),
+  retirarMeta: (id, monto) => peticion(`/metas/${id}/retiros`, { metodo: "POST", cuerpo: { monto } }),
+
   obtenerEstrategia: (_userId, mes, anio) => peticion(`/deudas/estrategia?mes=${mes}&anio=${anio}`),
 
   // metaAhorro es opcional: si viene, el backend agrega un plan para alcanzarla.

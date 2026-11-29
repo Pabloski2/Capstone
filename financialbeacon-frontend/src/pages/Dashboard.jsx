@@ -172,6 +172,8 @@ export default function Dashboard() {
   const totalGastos = Number(resumen?.totalGastos || 0);
   const ahorro = Number(resumen?.ahorroEstimado || 0);
   const ahorroPositivo = ahorro >= 0;
+  const aportesMetas = Number(resumen?.aportesMetas || 0);
+  const libreTrasMetas = Number(resumen?.libreTrasMetas ?? ahorro);
   const masAlto = gastos.reduce((m, g) => (!m || g.monto > m.monto ? g : m), null);
   const resumenGastos =
     gastos.length === 0
@@ -214,6 +216,11 @@ export default function Dashboard() {
               <p className="nota-metrica">
                 Ingreso {formatoCLP(ingreso)} · Gastos {formatoCLP(totalGastos)}
               </p>
+              {aportesMetas > 0 && (
+                <p className="nota-metrica">
+                  Destinado a metas {formatoCLP(aportesMetas)} · Libre {formatoCLP(libreTrasMetas)}
+                </p>
+              )}
               <BarraReparto ingreso={ingreso} fijos={fijos} variables={variables} hormiga={hormiga} />
             </>
           ) : (

@@ -31,7 +31,7 @@ export default function Login() {
     <div className="auth-layout">
       <div className="auth-panel-faro">
         <div className="auth-marca">
-          <span className="auth-marca-punto" />
+          <img className="auth-marca-logo" src="/logo.png" alt="" width="34" height="34" />
           Financial Beacon
         </div>
         <div className="auth-mensaje">
