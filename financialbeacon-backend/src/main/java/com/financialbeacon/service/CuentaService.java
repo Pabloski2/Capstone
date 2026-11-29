@@ -5,9 +5,11 @@ import com.financialbeacon.dto.PerfilDTOs.PerfilDTO;
 import com.financialbeacon.dto.PerfilDTOs.PerfilRequest;
 import com.financialbeacon.exception.ApiException;
 import com.financialbeacon.model.User;
+import com.financialbeacon.repository.AporteMetaRepository;
 import com.financialbeacon.repository.DeudaRepository;
 import com.financialbeacon.repository.GastoRepository;
 import com.financialbeacon.repository.IngresoMensualRepository;
+import com.financialbeacon.repository.MetaAhorroRepository;
 import com.financialbeacon.repository.RecuperacionPasswordRepository;
 import com.financialbeacon.repository.SoporteTicketRepository;
 import com.financialbeacon.repository.UserRepository;
@@ -37,6 +39,8 @@ public class CuentaService {
     private final IngresoMensualRepository ingresoRepository;
     private final SoporteTicketRepository soporteRepository;
     private final RecuperacionPasswordRepository recuperacionRepository;
+    private final MetaAhorroRepository metaRepository;
+    private final AporteMetaRepository aporteMetaRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final EmailService emailService;
@@ -45,6 +49,7 @@ public class CuentaService {
                          DeudaRepository deudaRepository, IngresoMensualRepository ingresoRepository,
                          SoporteTicketRepository soporteRepository,
                          RecuperacionPasswordRepository recuperacionRepository,
+                         MetaAhorroRepository metaRepository, AporteMetaRepository aporteMetaRepository,
                          PasswordEncoder passwordEncoder, JwtService jwtService, EmailService emailService) {
         this.userRepository = userRepository;
         this.gastoRepository = gastoRepository;
@@ -52,6 +57,8 @@ public class CuentaService {
         this.ingresoRepository = ingresoRepository;
         this.soporteRepository = soporteRepository;
         this.recuperacionRepository = recuperacionRepository;
+        this.metaRepository = metaRepository;
+        this.aporteMetaRepository = aporteMetaRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.emailService = emailService;
@@ -139,6 +146,8 @@ public class CuentaService {
     public void eliminarCuenta(Long userId, String password) {
         User user = buscar(userId);
         verificarPassword(user, password);
+        aporteMetaRepository.deleteByUserId(userId);
+        metaRepository.deleteByUserId(userId);
         gastoRepository.deleteByUserId(userId);
         deudaRepository.deleteByUserId(userId);
         ingresoRepository.deleteByUserId(userId);

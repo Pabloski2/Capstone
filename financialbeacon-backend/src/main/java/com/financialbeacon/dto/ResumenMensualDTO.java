@@ -15,6 +15,10 @@ public class ResumenMensualDTO {
     private BigDecimal totalGastos;
 
     private BigDecimal ahorroEstimado;
+    /** Dinero que el usuario destinó a metas de ahorro este mes (se descuenta de lo que le queda libre). */
+    private BigDecimal aportesMetas = BigDecimal.ZERO;
+    /** Ahorro estimado menos lo destinado a metas: lo que de verdad queda libre. */
+    private BigDecimal libreTrasMetas;
 
     public ResumenMensualDTO() {}
 
@@ -25,6 +29,13 @@ public class ResumenMensualDTO {
         this.totalGastosHormiga = totalGastosHormiga;
         this.totalGastos = totalGastos;
         this.ahorroEstimado = ahorroEstimado;
+        this.libreTrasMetas = ahorroEstimado;
+    }
+
+    public ResumenMensualDTO(BigDecimal ingresoMensual, BigDecimal totalGastosFijos, BigDecimal totalGastosVariables, BigDecimal totalGastosHormiga, BigDecimal totalGastos, BigDecimal ahorroEstimado, BigDecimal aportesMetas, BigDecimal libreTrasMetas) {
+        this(ingresoMensual, totalGastosFijos, totalGastosVariables, totalGastosHormiga, totalGastos, ahorroEstimado);
+        this.aportesMetas = aportesMetas;
+        this.libreTrasMetas = libreTrasMetas;
     }
 
     public BigDecimal getIngresoMensual() { return ingresoMensual; }
@@ -44,4 +55,8 @@ public class ResumenMensualDTO {
 
     public BigDecimal getAhorroEstimado() { return ahorroEstimado; }
     public void setAhorroEstimado(BigDecimal ahorroEstimado) { this.ahorroEstimado = ahorroEstimado; }
+    public BigDecimal getAportesMetas() { return aportesMetas; }
+    public void setAportesMetas(BigDecimal aportesMetas) { this.aportesMetas = aportesMetas; }
+    public BigDecimal getLibreTrasMetas() { return libreTrasMetas; }
+    public void setLibreTrasMetas(BigDecimal libreTrasMetas) { this.libreTrasMetas = libreTrasMetas; }
 }

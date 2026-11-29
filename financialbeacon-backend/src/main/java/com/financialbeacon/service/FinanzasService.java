@@ -3,6 +3,7 @@ package com.financialbeacon.service;
 import com.financialbeacon.dto.ResumenMensualDTO;
 import com.financialbeacon.exception.ApiException;
 import com.financialbeacon.model.*;
+import com.financialbeacon.repository.AporteMetaRepository;
 import com.financialbeacon.repository.GastoRepository;
 import com.financialbeacon.repository.IngresoMensualRepository;
 import com.financialbeacon.repository.UserRepository;
@@ -26,6 +27,9 @@ public class FinanzasService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private AporteMetaRepository aporteMetaRepository;
 
     // Registra o actualiza el ingreso del mes (es "actualizable mensualmente")
     public IngresoMensual registrarIngreso(Long userId, BigDecimal monto, Integer mes, Integer anio) {
@@ -77,8 +81,18 @@ public class FinanzasService {
         BigDecimal totalGastos = totalFijos.add(totalVariables).add(totalHormiga);
         BigDecimal ahorroEstimado = ingreso.subtract(totalGastos);
 
+        // Lo que el usuario destinó a metas de ahorro este mes se descuenta de lo que le queda libre.
+        LocalDate desde = LocalDate.of(anio, mes, 1);
+        LocalDate hasta = YearMonth.of(anio, mes).atEndOfMonth();
+        BigDecimal aportesMetas = aporteMetaRepository.findByUserIdAndFechaBetween(userId, desde, hasta).stream()
+                .map(AporteMeta::getMonto)
+                .filter(monto -> monto.signum() > 0)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal libreTrasMetas = ahorroEstimado.subtract(aportesMetas);
+
         return new ResumenMensualDTO(
-                ingreso, totalFijos, totalVariables, totalHormiga, totalGastos, ahorroEstimado
+                ingreso, totalFijos, totalVariables, totalHormiga, totalGastos, ahorroEstimado,
+                aportesMetas, libreTrasMetas
         );
     }
 

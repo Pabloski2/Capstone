@@ -45,7 +45,7 @@ public class InversionService {
         Entrada entrada = new Entrada(
                 resumen.getIngresoMensual().doubleValue(),
                 esenciales,
-                resumen.getAhorroEstimado().doubleValue(),
+                resumen.getLibreTrasMetas().doubleValue(),
                 deudas,
                 fondo,
                 parsearPerfil(perfil),

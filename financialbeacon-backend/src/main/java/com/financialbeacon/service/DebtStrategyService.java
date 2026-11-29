@@ -70,7 +70,7 @@ public class DebtStrategyService {
         }
 
         ResumenMensualDTO resumen = finanzasService.obtenerResumenMensual(userId, mes, anio);
-        BigDecimal disponible = resumen.getAhorroEstimado().max(BigDecimal.ZERO);
+        BigDecimal disponible = resumen.getLibreTrasMetas().max(BigDecimal.ZERO);
 
         BigDecimal maxTasa = deudas.stream().map(Deuda::getTasaInteres).max(Comparator.naturalOrder()).get();
         BigDecimal minTasa = deudas.stream().map(Deuda::getTasaInteres).min(Comparator.naturalOrder()).get();
