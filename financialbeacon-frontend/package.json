@@ -16,15 +16,15 @@
     "@capacitor/core": "^8.5.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.2"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@capacitor/android": "^8.5.3",
-    "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^8.5.3",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
     "@capacitor/ios": "^8.5.3",
     "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.8"
+    "vite": "^8.4.0"
   },
   "engines": {
     "node": ">=22"
